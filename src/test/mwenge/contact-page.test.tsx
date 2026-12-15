@@ -54,4 +54,19 @@ describe("contact page optional details (PRD 4.13)", () => {
       aside.querySelector('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me"]'),
     ).toBeNull();
   });
+  it("omits malformed email, safeguarding email, phone and WhatsApp values", () => {
+    Object.assign(site.contact, {
+      email: "not-an-email",
+      phone: "+",
+      whatsapp: "javascript:alert(1)",
+      address: null,
+      safeguardingEmail: "bad@",
+    });
+    render(<ContactPage />);
+    const aside = screen.getByRole("complementary", { name: "Other ways to reach the academy" });
+    expect(within(aside).queryByRole("list")).toBeNull();
+    expect(
+      aside.querySelector('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me"]'),
+    ).toBeNull();
+  });
 });

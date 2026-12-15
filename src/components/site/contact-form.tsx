@@ -120,6 +120,9 @@ export function ContactForm() {
           {form.sending ? "Sending…" : "Send message"}
         </Button>
         <p className="text-slate text-sm">We reply within one business day.</p>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {form.sending ? "Sending your message…" : ""}
+        </p>
       </div>
     </form>
   );

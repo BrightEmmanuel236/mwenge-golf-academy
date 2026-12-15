@@ -63,6 +63,7 @@
     font-family: var(--font-sans);
     font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     line-height: 1.6;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }

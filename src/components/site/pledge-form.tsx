@@ -167,13 +167,13 @@ export function PledgeForm() {
         </Field>
       </div>
 
-      <div id="pl-items" tabIndex={-1} className="flex flex-col gap-4">
+      <div id="pl-items" tabIndex={-1} className="flex min-w-0 flex-col gap-4">
         <h3 className="text-xl">Items you would like to give</h3>
         {err("items") ? <p className="text-danger text-sm font-medium">{err("items")}</p> : null}
         <ul className="flex flex-col gap-4">
           {rows.map((id, index) => (
-            <li key={id}>
-              <fieldset className="border-line grid gap-4 rounded-md border bg-white p-4 md:grid-cols-[2fr_1fr_1fr_auto]">
+            <li key={id} className="min-w-0">
+              <fieldset className="border-line grid min-w-0 gap-4 rounded-md border bg-white p-4 md:grid-cols-[2fr_1fr_1fr_auto]">
                 <legend className="text-slate px-1 text-sm">Item {index + 1}</legend>
                 <Field
                   id={`pl-items-${index}-description`}
@@ -277,6 +277,9 @@ export function PledgeForm() {
         </Button>
         <p className="text-slate text-sm">
           Please do not ship anything until the academy confirms.
+        </p>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {form.sending ? "Submitting your equipment pledge…" : ""}
         </p>
       </div>
     </form>

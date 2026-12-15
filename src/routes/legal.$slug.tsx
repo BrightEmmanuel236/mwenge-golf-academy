@@ -38,7 +38,10 @@ function LegalPage() {
           </ol>
           <p className="text-slate text-sm">
             Questions in the meantime?{" "}
-            <Link href="/contact" className="text-canopy underline underline-offset-4">
+            <Link
+              href="/contact"
+              className="text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               Contact the academy
             </Link>
             .

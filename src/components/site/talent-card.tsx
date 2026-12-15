@@ -20,9 +20,12 @@ export function TalentCard({ talent }: { talent: PublicTalent }) {
       ) : (
         <SmartImage role="portrait" src={null} source="academy" decorative emptyLabel="" />
       )}
-      <CardBody>
-        <h3 className="text-xl">
-          <Link href={`/impact/talents/${talent.slug}`} className="after:absolute after:inset-0">
+      <CardBody className="min-w-0">
+        <h3 className="text-xl break-words">
+          <Link
+            href={`/impact/talents/${talent.slug}`}
+            className="focus-visible:ring-canopy focus-visible:ring-offset-white rounded-sm after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             {talent.displayName}
           </Link>
         </h3>

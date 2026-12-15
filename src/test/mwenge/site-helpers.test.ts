@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   getSocialLinks,
+  safeEmail,
   safeExternalUrl,
   site,
   telHref,
@@ -17,15 +18,23 @@ afterEach(() => {
 describe("site contact sanitization (PRD 4.13)", () => {
   it.each([null, undefined, "", " \n\t "])("omits blank values: %s", (value) => {
     expect(trimNonEmpty(value)).toBeNull();
+    expect(safeEmail(value)).toBeNull();
     expect(safeExternalUrl(value)).toBeNull();
   });
   it("trims supplied contact text", () => {
     expect(trimNonEmpty("  Academy address  ")).toBe("Academy address");
   });
+  it("validates and normalizes supplied emails", () => {
+    expect(safeEmail(" Info@Example.com ")).toBe("info@example.com");
+    expect(safeEmail("not-an-email")).toBeNull();
+    expect(safeEmail("a@b")).toBeNull();
+  });
   it.each([
     "javascript:alert(1)",
     "data:text/html,test",
     "ftp://example.com",
+    "https://user:pass@example.com",
+    "https://user@example.com/path",
     "/contact",
     "not a URL",
   ])("rejects unsafe or malformed external URL: %s", (value) => {
@@ -35,11 +44,16 @@ describe("site contact sanitization (PRD 4.13)", () => {
     expect(safeExternalUrl(" https://example.com ")).toBe("https://example.com/");
     expect(safeExternalUrl("http://example.com/path")).toBe("http://example.com/path");
   });
-  it("creates a telephone link from a formatted number but not blank text", () => {
+  it("creates a telephone link from a formatted number but rejects malformed text", () => {
     expect(telHref("+256 (700) 000-001")).toBe("tel:+256700000001");
     expect(telHref("not supplied")).toBeNull();
+    expect(telHref("+")).toBeNull();
+    expect(telHref("++1234567")).toBeNull();
+    expect(telHref("12+34567")).toBeNull();
+    expect(telHref("call 256700000001")).toBeNull();
+    expect(telHref("12345")).toBeNull();
   });
-  it("supports a WhatsApp number and an explicit URL", () => {
+  it("supports valid WhatsApp numbers and WhatsApp URLs while rejecting unsafe inputs", () => {
     expect(whatsappLink("+256 700 000001")).toEqual({
       href: "https://wa.me/256700000001",
       label: "WhatsApp: +256 700 000001",
@@ -50,7 +64,17 @@ describe("site contact sanitization (PRD 4.13)", () => {
       label: "WhatsApp",
       isExternal: true,
     });
-    expect(whatsappLink(" ").href).toBeNull();
+    expect(whatsappLink(" ")).toEqual({ href: null, label: "WhatsApp", isExternal: false });
+    expect(whatsappLink("javascript:alert(1)")).toEqual({
+      href: null,
+      label: "WhatsApp",
+      isExternal: false,
+    });
+    expect(whatsappLink("https://example.com/256700000001")).toEqual({
+      href: null,
+      label: "WhatsApp",
+      isExternal: false,
+    });
   });
   it("returns only valid supplied social links", () => {
     Object.assign(site.social, {

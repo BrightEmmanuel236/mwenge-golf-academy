@@ -6,19 +6,24 @@ import { Section } from "@/components/layout/section";
 import { ContactForm } from "@/components/site/contact-form";
 import { ContentPending } from "@/components/site/content-pending";
 import { pageHead } from "@/lib/seo";
-import { getSocialLinks, site, telHref, trimNonEmpty, whatsappLink } from "@/lib/site";
+import { getSocialLinks, safeEmail, site, telHref, trimNonEmpty, whatsappLink } from "@/lib/site";
 import { ErrorComponent, NotFoundComponent } from "./__root";
 
+const contactLinkClass =
+  "text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 break-all focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none";
+
 function ContactPage() {
-  const email = trimNonEmpty(site.contact.email);
-  const phone = trimNonEmpty(site.contact.phone);
-  const phoneLink = phone ? telHref(phone) : null;
+  const email = safeEmail(site.contact.email);
+  const phoneRaw = trimNonEmpty(site.contact.phone);
+  const phoneLink = phoneRaw ? telHref(phoneRaw) : null;
+  const phone = phoneLink ? phoneRaw : null;
   const whatsappRaw = trimNonEmpty(site.contact.whatsapp);
-  const whatsapp = whatsappRaw ? whatsappLink(whatsappRaw) : null;
+  const whatsappParsed = whatsappRaw ? whatsappLink(whatsappRaw) : null;
+  const whatsapp = whatsappParsed?.href ? whatsappParsed : null;
   const address = trimNonEmpty(site.contact.address);
-  const safeguardingEmail = trimNonEmpty(site.contact.safeguardingEmail);
+  const safeguardingEmail = safeEmail(site.contact.safeguardingEmail);
   const socialLinks = getSocialLinks();
-  const hasDetails = Boolean(email || phone || whatsappRaw || address);
+  const hasDetails = Boolean(email || phone || whatsapp || address);
   return (
     <>
       <PageHeader
@@ -28,57 +33,49 @@ function ContactPage() {
       />
       <Section space="compact" className="md:py-20">
         <Container className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <h2 className="mb-6 text-2xl">Send a message</h2>
             <ContactForm />
           </div>
 
-          <aside className="flex flex-col gap-8" aria-label="Other ways to reach the academy">
+          <aside
+            className="flex min-w-0 flex-col gap-8"
+            aria-label="Other ways to reach the academy"
+          >
             <div>
               <h2 className="text-2xl">Contact details</h2>
               {hasDetails ? (
-                <ul className="mt-4 flex flex-col gap-2">
+                <ul className="mt-4 flex flex-col gap-1">
                   {email ? (
                     <li>
-                      <a
-                        className="text-canopy underline underline-offset-4"
-                        href={`mailto:${email}`}
-                      >
+                      <a className={contactLinkClass} href={`mailto:${email}`}>
                         {email}
                       </a>
                     </li>
                   ) : null}
-                  {phone ? (
+                  {phone && phoneLink ? (
                     <li>
-                      {phoneLink ? (
-                        <a className="text-canopy underline underline-offset-4" href={phoneLink}>
-                          {phone}
-                        </a>
-                      ) : (
-                        <span>{phone}</span>
-                      )}
+                      <a className={contactLinkClass} href={phoneLink}>
+                        {phone}
+                      </a>
                     </li>
                   ) : null}
-                  {whatsapp ? (
+                  {whatsapp && whatsapp.href ? (
                     <li>
-                      {whatsapp.href ? (
-                        <a
-                          className="text-canopy underline underline-offset-4"
-                          href={whatsapp.href}
-                          target={whatsapp.isExternal ? "_blank" : undefined}
-                          rel={whatsapp.isExternal ? "noopener noreferrer" : undefined}
-                        >
-                          {whatsapp.label}
-                          {whatsapp.isExternal ? (
-                            <span className="sr-only"> (opens in a new tab)</span>
-                          ) : null}
-                        </a>
-                      ) : (
-                        <span>{whatsapp.label}</span>
-                      )}
+                      <a
+                        className={contactLinkClass}
+                        href={whatsapp.href}
+                        target={whatsapp.isExternal ? "_blank" : undefined}
+                        rel={whatsapp.isExternal ? "noopener noreferrer" : undefined}
+                      >
+                        {whatsapp.label}
+                        {whatsapp.isExternal ? (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        ) : null}
+                      </a>
                     </li>
                   ) : null}
-                  {address ? <li>{address}</li> : null}
+                  {address ? <li className="py-2">{address}</li> : null}
                 </ul>
               ) : (
                 <div className="mt-4">
@@ -90,7 +87,7 @@ function ContactPage() {
                   {socialLinks.map((social) => (
                     <li key={social.key}>
                       <a
-                        className="text-canopy underline underline-offset-4"
+                        className={contactLinkClass}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -113,7 +110,7 @@ function ContactPage() {
               {safeguardingEmail ? (
                 <p className="mt-3">
                   <a
-                    className="text-canopy underline underline-offset-4"
+                    className="text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-sand inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 break-all focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                     href={`mailto:${safeguardingEmail}`}
                   >
                     {safeguardingEmail}
@@ -127,7 +124,7 @@ function ContactPage() {
               <p className="mt-3 text-sm">
                 <Link
                   href="/legal/safeguarding"
-                  className="text-canopy underline underline-offset-4"
+                  className="text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-sand inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   Read the safeguarding page
                 </Link>

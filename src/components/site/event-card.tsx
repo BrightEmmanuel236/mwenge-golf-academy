@@ -24,7 +24,7 @@ export function EventCard({ event }: { event: AcademyEvent }) {
         focal={event.image.focal}
         variants={event.image.variants}
       />
-      <CardBody className="flex-1 flex-row gap-5">
+      <CardBody className="flex-1 flex-row gap-4 sm:gap-5">
         <time
           dateTime={event.startsAt}
           className="bg-fairway text-ivory flex size-16 shrink-0 flex-col items-center justify-center rounded-md"
@@ -32,14 +32,17 @@ export function EventCard({ event }: { event: AcademyEvent }) {
           <span className="font-display text-2xl leading-none font-semibold">{day}</span>
           <span className="text-xs">{month}</span>
         </time>
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <Badge className="self-start">{typeLabel[event.type]}</Badge>
-          <h3 className="text-xl">
-            <Link href={`/events/${event.slug}`} className="after:absolute after:inset-0">
+          <h3 className="text-xl break-words">
+            <Link
+              href={`/events/${event.slug}`}
+              className="focus-visible:ring-canopy focus-visible:ring-offset-white rounded-sm after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               {event.title}
             </Link>
           </h3>
-          <p className="text-slate text-sm">{event.venue}</p>
+          <p className="text-slate text-sm break-words">{event.venue}</p>
         </div>
       </CardBody>
     </Card>

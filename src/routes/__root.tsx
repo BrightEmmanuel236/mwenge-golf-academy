@@ -136,7 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         {inStaffArea ? null : <SiteHeader />}
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         {inStaffArea ? null : <SiteFooter />}

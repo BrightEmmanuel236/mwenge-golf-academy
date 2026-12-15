@@ -26,6 +26,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <div className="flex flex-col gap-10">
+      <h2 className="sr-only">Academy photographs</h2>
       {albums.length > 1 ? (
         <div role="group" aria-label="Filter by album" className="flex flex-wrap gap-3">
           {["all", ...albums].map((value) => (
@@ -45,20 +46,28 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
         </div>
       ) : null}
 
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        Showing {visible.length} {visible.length === 1 ? "photograph" : "photographs"}
+        {album === "all" ? "" : ` in ${album}`}
+      </p>
+
+      <ul
+        key={album}
+        className="motion-safe:animate-in motion-safe:fade-in-0 grid grid-cols-2 gap-3 motion-safe:duration-200 md:grid-cols-3 md:gap-4 lg:grid-cols-4"
+      >
         {visible.map((item, index) => (
-          <li key={item.id}>
+          <li key={item.id} className="min-w-0">
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group bg-sand relative block aspect-square w-full overflow-hidden rounded-md md:aspect-[4/3]"
+              className="group bg-sand focus-visible:ring-canopy focus-visible:ring-offset-ivory relative block aspect-square w-full overflow-hidden rounded-md focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none md:aspect-[4/3]"
             >
               <img
                 src={item.media.src ?? ""}
                 alt={item.media.alt}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
                 style={{
                   objectPosition: `${item.media.focal?.x ?? 50}% ${item.media.focal?.y ?? 50}%`,
                 }}
@@ -101,7 +110,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                       <span>{current.media.caption.trim()}</span>
                     ) : null}
                     {current.media.credit?.trim() ? (
-                      <span className="block text-ivory/70">
+                      <span className="text-ivory/70 block">
                         Photo: {current.media.credit.trim()}
                       </span>
                     ) : null}
@@ -109,12 +118,20 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 ) : null}
               </figure>
             ) : null}
-            {visible.length > 1 ? (
-              <div className="flex gap-3">
+            {visible.length > 1 && openIndex !== null ? (
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button variant="secondary-on-dark" size="sm" onClick={() => step(-1)}>
                   <ChevronLeft aria-hidden="true" />
                   Previous
                 </Button>
+                <p
+                  className="text-ivory/85 px-2 text-sm tabular-nums"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {openIndex + 1} of {visible.length}
+                </p>
                 <Button variant="secondary-on-dark" size="sm" onClick={() => step(1)}>
                   Next
                   <ChevronRight aria-hidden="true" />

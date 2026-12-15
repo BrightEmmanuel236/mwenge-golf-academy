@@ -251,10 +251,16 @@ export function EnquiryForm({
         </Button>
         <p className="text-slate text-sm">
           {formsConnected ? "" : "Preview only: enquiries are not sent or saved. "}Read our{" "}
-          <Link href="/legal/privacy" className="underline underline-offset-4">
+          <Link
+            href="/legal/privacy"
+            className="text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-ivory rounded-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             privacy notice
           </Link>
           .
+        </p>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {form.sending ? "Sending your enquiry…" : ""}
         </p>
       </div>
     </form>

@@ -16,13 +16,16 @@ export function NewsCard({ post }: { post: NewsPost }) {
         focal={post.image.focal}
         variants={post.image.variants}
       />
-      <CardBody className="flex-1">
-        <div className="text-slate flex items-center gap-3 text-sm">
+      <CardBody className="min-w-0 flex-1">
+        <div className="text-slate flex flex-wrap items-center gap-3 text-sm">
           <Badge>{post.category}</Badge>
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
         </div>
-        <h3 className="text-xl">
-          <Link href={`/news/${post.slug}`} className="after:absolute after:inset-0">
+        <h3 className="text-xl break-words">
+          <Link
+            href={`/news/${post.slug}`}
+            className="focus-visible:ring-canopy focus-visible:ring-offset-white rounded-sm after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             {post.title}
           </Link>
         </h3>

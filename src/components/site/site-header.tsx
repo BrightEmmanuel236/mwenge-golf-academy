@@ -9,8 +9,12 @@ import { NavDropdown } from "./nav-dropdown";
 export function SiteHeader() {
   return (
     <header className="border-line bg-ivory/95 supports-[backdrop-filter]:bg-ivory/85 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 xl:h-[88px]">
-        <Link href="/" aria-label="Mwenge Golf Academy, home" className="shrink-0">
+      <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 xl:h-[88px]">
+        <Link
+          href="/"
+          aria-label="Mwenge Golf Academy, home"
+          className="focus-visible:ring-canopy focus-visible:ring-offset-ivory shrink-0 rounded-sm focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+        >
           <Logo priority sizes="(min-width: 1280px) 101px, 84px" className="h-[60px] xl:h-[72px]" />
         </Link>
 

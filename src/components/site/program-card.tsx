@@ -16,13 +16,16 @@ export function ProgramCard({ program }: { program: Program }) {
         focal={program.image.focal}
         variants={program.image.variants}
       />
-      <CardBody className="flex-1">
+      <CardBody className="min-w-0 flex-1">
         <Badge variant={program.audience === "junior" ? "earth" : "neutral"} className="self-start">
           {audienceLabel[program.audience]}
         </Badge>
-        <h3 className="text-2xl">
+        <h3 className="text-2xl break-words">
           {/* The whole card is the link target via the stretched ::after. */}
-          <Link href={`/programs/${program.slug}`} className="after:absolute after:inset-0">
+          <Link
+            href={`/programs/${program.slug}`}
+            className="focus-visible:ring-canopy focus-visible:ring-offset-white rounded-sm after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             {program.title}
           </Link>
         </h3>

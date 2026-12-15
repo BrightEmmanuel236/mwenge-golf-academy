@@ -22,7 +22,7 @@ export function DesktopNav() {
                     : undefined
                 }
                 className={cn(
-                  "text-ink hover:text-canopy inline-flex h-11 items-center border-b-2 border-transparent text-[0.9375rem] font-medium transition-colors",
+                  "text-ink hover:text-canopy focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex h-11 items-center rounded-sm border-b-2 border-transparent px-1 text-[0.9375rem] font-medium transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none",
                   (pathname === item.href || pathname.startsWith(`${item.href}/`)) && "border-gold",
                 )}
               >

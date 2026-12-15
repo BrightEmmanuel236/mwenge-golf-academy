@@ -38,13 +38,13 @@ export function SupportBand() {
           {ways.map((way) => (
             <li
               key={way.href}
-              className="border-ivory/20 hover:border-gold relative flex flex-col gap-3 rounded-md border p-6 transition-colors"
+              className="border-ivory/20 hover:border-gold relative flex min-w-0 flex-col gap-3 rounded-md border p-6 transition-colors"
             >
               <h3 className="text-2xl">{way.title}</h3>
               <p className="text-ivory/85">{way.body}</p>
               <Link
                 href={way.href}
-                className="text-gold mt-2 inline-flex items-center gap-2 font-medium after:absolute after:inset-0"
+                className="text-gold focus-visible:ring-gold focus-visible:ring-offset-fairway mt-2 inline-flex min-h-11 items-center gap-2 self-start rounded-sm font-medium after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {way.cta}
                 <ArrowRight className="size-4" aria-hidden="true" />

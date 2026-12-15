@@ -110,7 +110,7 @@ export function SponsorForm() {
         id="sp-interests"
         tabIndex={-1}
         aria-describedby={err("interests") ? "sp-interests-error" : undefined}
-        className="flex flex-col gap-3"
+        className="flex min-w-0 flex-col gap-3"
       >
         <legend className="text-ink mb-1 text-sm font-medium">
           Areas of interest
@@ -141,6 +141,9 @@ export function SponsorForm() {
           {form.sending ? "Sending…" : "Send enquiry"}
         </Button>
         <p className="text-slate text-sm">The academy will follow up with you directly.</p>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {form.sending ? "Sending your enquiry…" : ""}
+        </p>
       </div>
     </form>
   );

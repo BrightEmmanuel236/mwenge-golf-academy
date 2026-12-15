@@ -20,7 +20,7 @@ export function FormSummary({
       ref={summaryRef}
       tabIndex={-1}
       role="alert"
-      className="border-danger scroll-mt-28 rounded-md border bg-white p-4 text-sm outline-offset-2"
+      className="border-danger focus-visible:ring-danger focus-visible:ring-offset-ivory scroll-mt-28 rounded-md border bg-white p-4 text-sm focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
     >
       <p className="text-danger font-semibold">Please fix the following:</p>
       <ul className="mt-2 list-disc pl-5">
@@ -29,7 +29,10 @@ export function FormSummary({
             {nonFieldKeys.has(key) ? (
               <span>{errors[key]}</span>
             ) : (
-              <a className="underline" href={`#${fieldId(prefix, key)}`}>
+              <a
+                className="focus-visible:ring-canopy inline-block rounded-sm py-0.5 underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                href={`#${fieldId(prefix, key)}`}
+              >
                 {errors[key]}
               </a>
             )}

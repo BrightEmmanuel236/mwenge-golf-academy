@@ -53,7 +53,7 @@ function ProgramPage() {
           />
 
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-            <div className="flex flex-col gap-10">
+            <div className="flex min-w-0 flex-col gap-10">
               <div className="flex flex-col gap-4">
                 <Badge
                   variant={program.audience === "junior" ? "earth" : "neutral"}
@@ -80,7 +80,7 @@ function ProgramPage() {
                   {details.map((row) => (
                     <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
                       <dt className="text-slate">{row.label}</dt>
-                      <dd className="text-ink font-medium">{row.value}</dd>
+                      <dd className="text-ink font-medium break-words">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -89,7 +89,7 @@ function ProgramPage() {
 
             <div
               id="enquire"
-              className="border-line scroll-mt-28 self-start rounded-md border bg-white p-6 md:p-8 lg:sticky lg:top-28"
+              className="border-line min-w-0 scroll-mt-28 self-start rounded-md border bg-white p-5 sm:p-6 md:p-8 lg:sticky lg:top-28"
             >
               <h2 className="text-2xl">Send an enquiry</h2>
               <p className="text-slate mt-2 mb-6">

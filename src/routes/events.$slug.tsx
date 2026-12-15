@@ -54,16 +54,16 @@ function EventPage() {
             className="rounded-md"
           />
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <Badge className="self-start">{typeLabel[event.type]}</Badge>
               <p className="measure text-slate text-lg">{event.summary}</p>
             </div>
-            <div className="flex flex-col gap-6">
+            <div className="flex min-w-0 flex-col gap-6">
               <dl className="divide-line border-line divide-y border-y">
                 {details.map((row) => (
                   <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[6rem_1fr]">
                     <dt className="text-slate">{row.label}</dt>
-                    <dd className="font-medium">{row.value}</dd>
+                    <dd className="font-medium break-words">{row.value}</dd>
                   </div>
                 ))}
               </dl>

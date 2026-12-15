@@ -54,13 +54,13 @@ function SupportPage() {
             {ways.map((way) => (
               <li
                 key={way.href}
-                className="border-line hover:border-fairway relative flex flex-col gap-3 rounded-md border bg-white p-6 transition-colors"
+                className="border-line hover:border-fairway relative flex min-w-0 flex-col gap-3 rounded-md border bg-white p-6 transition-colors"
               >
                 <h2 className="text-2xl">{way.title}</h2>
                 <p className="text-slate">{way.body}</p>
                 <Link
                   href={way.href}
-                  className="text-canopy mt-2 inline-flex items-center gap-2 font-medium after:absolute after:inset-0"
+                  className="text-canopy hover:text-fairway focus-visible:ring-canopy focus-visible:ring-offset-white mt-2 inline-flex min-h-11 items-center gap-2 self-start rounded-sm font-medium after:absolute after:inset-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {way.cta}
                   <ArrowRight className="size-4" aria-hidden="true" />

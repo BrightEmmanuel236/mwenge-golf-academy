@@ -145,4 +145,19 @@ describe("sponsor and contact schemas", () => {
       }).success,
     ).toBe(true);
   });
+
+  it.each(["1     ", "+-----", "++256700000000", "123"])(
+    "rejects malformed phone %s on the contact form",
+    (phone) => {
+      expect(
+        contactSchema.safeParse({
+          name: "A",
+          email: "a@example.com",
+          phone,
+          topic: "other",
+          message: "Hello",
+        }).success,
+      ).toBe(false);
+    },
+  );
 });

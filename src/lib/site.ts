@@ -1,3 +1,5 @@
+import { emailField } from "@/lib/schemas/common";
+
 /**
  * Site-wide configuration. Anything not yet supplied by the client is `null`
  * and must not render until it is provided (no invented contact details).
@@ -33,32 +35,77 @@ export const trimNonEmpty = (value: string | null | undefined): string | null =>
   return trimmed ? trimmed : null;
 };
 
+export const safeEmail = (value: string | null | undefined): string | null => {
+  const trimmed = trimNonEmpty(value);
+  if (!trimmed) return null;
+  const parsed = emailField.safeParse(trimmed);
+  return parsed.success ? parsed.data : null;
+};
+
 export const safeExternalUrl = (value: string | null | undefined): string | null => {
   const trimmed = trimNonEmpty(value);
   if (!trimmed) return null;
   try {
     const parsed = new URL(trimmed);
-    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : null;
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    if (parsed.username !== "" || parsed.password !== "") return null;
+    return parsed.toString();
   } catch {
     return null;
   }
 };
 
+const PHONE_SYNTAX_RE = /^\+?\s*(?=[\d(])[\d\s().-]+$/;
+
+function parsePhoneDigits(
+  value: string,
+): { digits: string; hasLeadingPlus: boolean; raw: string } | null {
+  const trimmed = trimNonEmpty(value);
+  if (!trimmed || trimmed.length > 30) return null;
+  if (!PHONE_SYNTAX_RE.test(trimmed)) return null;
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.length < 6 || digits.length > 15) return null;
+  return { digits, hasLeadingPlus: trimmed.startsWith("+"), raw: trimmed };
+}
+
 export const telHref = (phone: string): string | null => {
-  const stripped = phone.replace(/[^\d+]/g, "");
-  return stripped.length > 0 ? `tel:${stripped}` : null;
+  const parsed = parsePhoneDigits(phone);
+  if (!parsed) return null;
+  return `tel:${parsed.hasLeadingPlus ? "+" : ""}${parsed.digits}`;
 };
+
+const WHATSAPP_HOSTS = new Set([
+  "wa.me",
+  "api.whatsapp.com",
+  "whatsapp.com",
+  "www.whatsapp.com",
+  "chat.whatsapp.com",
+]);
 
 export const whatsappLink = (
   whatsapp: string,
 ): { href: string | null; label: string; isExternal: boolean } => {
-  const external = safeExternalUrl(whatsapp);
-  if (external) return { href: external, label: "WhatsApp", isExternal: true };
-  const digits = whatsapp.replace(/\D/g, "");
+  const trimmed = trimNonEmpty(whatsapp);
+  if (!trimmed) return { href: null, label: "WhatsApp", isExternal: false };
+
+  const external = safeExternalUrl(trimmed);
+  if (external) {
+    const host = new URL(external).hostname.toLowerCase();
+    if (!WHATSAPP_HOSTS.has(host)) {
+      return { href: null, label: "WhatsApp", isExternal: false };
+    }
+    return { href: external, label: "WhatsApp", isExternal: true };
+  }
+
+  const parsedPhone = parsePhoneDigits(trimmed);
+  if (!parsedPhone) {
+    return { href: null, label: "WhatsApp", isExternal: false };
+  }
+
   return {
-    href: digits.length > 0 ? `https://wa.me/${digits}` : null,
-    label: `WhatsApp: ${whatsapp}`,
-    isExternal: digits.length > 0,
+    href: `https://wa.me/${parsedPhone.digits}`,
+    label: `WhatsApp: ${parsedPhone.raw}`,
+    isExternal: true,
   };
 };
 

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "focus-visible:ring-canopy focus-visible:ring-offset-ivory [[data-surface=dark]_&]:focus-visible:ring-gold [[data-surface=dark]_&]:focus-visible:ring-offset-night inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -15,7 +15,8 @@ export const buttonVariants = cva(
         /** Solid dark button on light surfaces. */
         dark: "bg-fairway text-ivory hover:bg-night",
         /** Secondary call to action on dark surfaces. */
-        "secondary-on-dark": "border border-ivory/70 text-ivory hover:bg-ivory hover:text-fairway",
+        "secondary-on-dark":
+          "border-ivory/70 text-ivory hover:bg-ivory hover:text-fairway focus-visible:ring-gold focus-visible:ring-offset-night border",
         /** Inline text action. */
         link: "text-canopy underline underline-offset-4 hover:text-fairway",
       },

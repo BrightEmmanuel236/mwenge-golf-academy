@@ -20,7 +20,7 @@ export function MobileMenu() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="text-fairway inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium xl:hidden"
+          className="text-fairway focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none xl:hidden"
         >
           <Menu className="size-5" aria-hidden="true" />
           Menu
@@ -33,14 +33,18 @@ export function MobileMenu() {
         >
           <Dialog.Title className="sr-only">Site menu</Dialog.Title>
           {/* Top bar matches the site header so the official logo sits on its intended light background. */}
-          <div className="bg-ivory text-fairway flex h-[76px] shrink-0 items-center justify-between px-5 sm:px-8">
-            <Link href="/" aria-label="Mwenge Golf Academy, home">
+          <div className="bg-ivory text-fairway flex h-[76px] shrink-0 items-center justify-between px-4 sm:px-8">
+            <Link
+              href="/"
+              aria-label="Mwenge Golf Academy, home"
+              className="focus-visible:ring-canopy focus-visible:ring-offset-ivory rounded-sm focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               <Logo sizes="84px" className="h-[60px]" />
             </Link>
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium"
+                className="focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <X className="size-5" aria-hidden="true" />
                 Close
@@ -48,7 +52,7 @@ export function MobileMenu() {
             </Dialog.Close>
           </div>
 
-          <nav aria-label="Mobile" data-surface="dark" className="flex-1 px-5 pt-4 pb-8 sm:px-8">
+          <nav aria-label="Mobile" data-surface="dark" className="flex-1 px-4 pt-4 pb-8 sm:px-8">
             <ul className="divide-ivory/15 flex flex-col divide-y">
               {primaryNav.map((item) =>
                 isGroup(item) ? (
@@ -59,7 +63,7 @@ export function MobileMenu() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="font-display block py-2 text-2xl font-semibold"
+                            className="font-display focus-visible:ring-gold focus-visible:ring-offset-night block rounded-sm py-2.5 text-2xl font-semibold focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                           >
                             {child.label}
                           </Link>
@@ -72,7 +76,7 @@ export function MobileMenu() {
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className="font-display aria-[current=page]:text-gold block py-4 text-2xl font-semibold"
+                      className="font-display aria-[current=page]:text-gold focus-visible:ring-gold focus-visible:ring-offset-night block rounded-sm py-4 text-2xl font-semibold focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                       {item.label}
                     </Link>
@@ -89,7 +93,10 @@ export function MobileMenu() {
               <ul className="flex flex-col">
                 {supportNav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="block py-2 text-lg">
+                    <Link
+                      href={item.href}
+                      className="focus-visible:ring-gold focus-visible:ring-offset-night inline-flex min-h-11 w-full items-center rounded-sm py-2 text-lg focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
                       {item.label}
                     </Link>
                   </li>

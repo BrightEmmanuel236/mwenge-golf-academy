@@ -1,7 +1,19 @@
+import * as React from "react";
 import Link from "@/components/app-link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/layout/container";
-import { footerNav, getSocialLinks, site, telHref, trimNonEmpty, whatsappLink } from "@/lib/site";
+import {
+  footerNav,
+  getSocialLinks,
+  safeEmail,
+  site,
+  telHref,
+  trimNonEmpty,
+  whatsappLink,
+} from "@/lib/site";
+
+const footerLinkClass =
+  "text-ivory/85 hover:text-gold focus-visible:ring-gold focus-visible:ring-offset-night inline-flex min-h-11 items-center rounded-sm py-1.5 text-[0.9375rem] transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none";
 
 function FooterList({
   title,
@@ -10,88 +22,82 @@ function FooterList({
   title: string;
   links: readonly { label: string; href: string }[];
 }) {
+  const headingId = React.useId();
   return (
-    <div>
-      <h2 className="text-gold font-sans text-sm font-semibold">{title}</h2>
-      <ul className="mt-4 flex flex-col gap-1">
+    <nav aria-labelledby={headingId} className="min-w-0">
+      <h2 id={headingId} className="text-gold font-sans text-sm font-semibold">
+        {title}
+      </h2>
+      <ul className="mt-4 flex flex-col gap-0.5">
         {links.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              className="text-ivory/85 hover:text-gold inline-block py-1.5 text-[0.9375rem] transition-colors"
-            >
+            <Link href={link.href} className={footerLinkClass}>
               {link.label}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
 export function SiteFooter() {
-  const email = trimNonEmpty(site.contact.email);
-  const phone = trimNonEmpty(site.contact.phone);
-  const phoneLink = phone ? telHref(phone) : null;
+  const email = safeEmail(site.contact.email);
+  const phoneRaw = trimNonEmpty(site.contact.phone);
+  const phoneLink = phoneRaw ? telHref(phoneRaw) : null;
+  const phone = phoneLink ? phoneRaw : null;
   const whatsappRaw = trimNonEmpty(site.contact.whatsapp);
-  const whatsapp = whatsappRaw ? whatsappLink(whatsappRaw) : null;
+  const whatsappParsed = whatsappRaw ? whatsappLink(whatsappRaw) : null;
+  const whatsapp = whatsappParsed?.href ? whatsappParsed : null;
   const address = trimNonEmpty(site.contact.address);
   const socialLinks = getSocialLinks();
-  const hasContact = Boolean(email || phone || whatsappRaw || address);
+  const hasContact = Boolean(email || phone || whatsapp || address);
 
   return (
     <footer data-surface="dark" className="bg-night text-ivory">
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="flex max-w-sm flex-col gap-5">
+          <div className="flex min-w-0 max-w-sm flex-col gap-5">
             <Logo surface="dark" sizes="124px" className="h-28 self-start" />
             <p className="text-ivory/85 text-[0.9375rem]">{site.tagline}</p>
           </div>
           <FooterList title="Explore" links={footerNav.explore} />
           <FooterList title="Support" links={footerNav.support} />
-          <div>
+          <div className="min-w-0">
             <h2 className="text-gold font-sans text-sm font-semibold">Get in touch</h2>
-            <ul className="text-ivory/85 mt-4 flex flex-col gap-1 text-[0.9375rem]">
+            <ul className="text-ivory/85 mt-4 flex flex-col gap-0.5 text-[0.9375rem]">
               {email ? (
                 <li>
-                  <a className="hover:text-gold inline-block py-1.5" href={`mailto:${email}`}>
+                  <a className={`${footerLinkClass} break-all`} href={`mailto:${email}`}>
                     {email}
                   </a>
                 </li>
               ) : null}
-              {phone ? (
+              {phone && phoneLink ? (
                 <li>
-                  {phoneLink ? (
-                    <a className="hover:text-gold inline-block py-1.5" href={phoneLink}>
-                      {phone}
-                    </a>
-                  ) : (
-                    <span className="inline-block py-1.5">{phone}</span>
-                  )}
+                  <a className={footerLinkClass} href={phoneLink}>
+                    {phone}
+                  </a>
                 </li>
               ) : null}
-              {whatsapp ? (
+              {whatsapp && whatsapp.href ? (
                 <li>
-                  {whatsapp.href ? (
-                    <a
-                      className="hover:text-gold inline-block py-1.5"
-                      href={whatsapp.href}
-                      target={whatsapp.isExternal ? "_blank" : undefined}
-                      rel={whatsapp.isExternal ? "noopener noreferrer" : undefined}
-                    >
-                      {whatsapp.label}
-                      {whatsapp.isExternal ? (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      ) : null}
-                    </a>
-                  ) : (
-                    <span className="inline-block py-1.5">{whatsapp.label}</span>
-                  )}
+                  <a
+                    className={footerLinkClass}
+                    href={whatsapp.href}
+                    target={whatsapp.isExternal ? "_blank" : undefined}
+                    rel={whatsapp.isExternal ? "noopener noreferrer" : undefined}
+                  >
+                    {whatsapp.label}
+                    {whatsapp.isExternal ? (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    ) : null}
+                  </a>
                 </li>
               ) : null}
               {address ? <li className="py-1.5">{address}</li> : null}
               <li>
-                <Link className="hover:text-gold inline-block py-1.5" href="/contact">
+                <Link className={footerLinkClass} href="/contact">
                   {hasContact ? "Contact page" : "Contact the academy"}
                 </Link>
               </li>
@@ -104,7 +110,7 @@ export function SiteFooter() {
                 {socialLinks.map((social) => (
                   <li key={social.key}>
                     <a
-                      className="hover:text-gold inline-block py-1.5"
+                      className="text-ivory/85 hover:text-gold focus-visible:ring-gold focus-visible:ring-offset-night inline-flex min-h-11 items-center rounded-sm py-1.5 transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -123,15 +129,20 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {footerNav.legal.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="hover:text-gold inline-block py-1.5">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {footerNav.legal.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-gold focus-visible:ring-gold focus-visible:ring-offset-night inline-flex min-h-11 items-center rounded-sm py-1.5 transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </Container>
     </footer>

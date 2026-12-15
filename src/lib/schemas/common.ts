@@ -20,7 +20,14 @@ export const phoneField = z
   .string()
   .trim()
   .max(30, { error: "Phone number is too long." })
-  .regex(/^[+\d][\d\s()-]{5,}$/, { error: "Enter a valid phone number." });
+  .regex(/^\+?(?=[\d(])[\d\s().-]+$/, { error: "Enter a valid phone number." })
+  .refine(
+    (value) => {
+      const digits = value.replace(/\D/g, "").length;
+      return digits >= 6 && digits <= 15;
+    },
+    { error: "Enter a valid phone number." },
+  );
 
 export const optionalPhone = z.union([z.literal(""), phoneField]).optional();
 

@@ -35,12 +35,15 @@ export function ProgramList({
           </Button>
         ))}
       </div>
-      <p className="sr-only" role="status">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         Showing {visible.length} {visible.length === 1 ? "program" : "programs"}
       </p>
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul
+        key={filter}
+        className="motion-safe:animate-in motion-safe:fade-in-0 grid gap-6 motion-safe:duration-200 md:grid-cols-2 lg:grid-cols-3"
+      >
         {visible.map((program) => (
-          <li key={program.slug}>
+          <li key={program.slug} className="min-w-0">
             <ProgramCard program={program} />
           </li>
         ))}

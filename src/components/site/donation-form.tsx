@@ -76,7 +76,7 @@ export function DonationForm({ initialPurpose }: { initialPurpose?: DonationPurp
         id="dn-purpose"
         tabIndex={-1}
         aria-describedby={err("purpose") ? "dn-purpose-error" : undefined}
-        className="flex flex-col gap-3"
+        className="flex min-w-0 flex-col gap-3"
       >
         <legend className="text-ink mb-1 text-sm font-medium">
           Where should your gift go?
@@ -92,7 +92,7 @@ export function DonationForm({ initialPurpose }: { initialPurpose?: DonationPurp
               value={purpose}
               defaultChecked={selectedPurpose === purpose}
               onChange={() => form.setValue("purpose", purpose)}
-              className="accent-fairway mt-0.5 size-5 shrink-0"
+              className="accent-fairway focus-visible:ring-canopy focus-visible:ring-offset-ivory mt-0.5 size-5 shrink-0 focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
             />
             <span>{purposeLabels[purpose]}</span>
           </label>
@@ -108,7 +108,7 @@ export function DonationForm({ initialPurpose }: { initialPurpose?: DonationPurp
         id={fieldId("dn", "amountMinor")}
         tabIndex={-1}
         aria-describedby={err("amountMinor") ? "dn-amount-error" : "dn-amount-hint"}
-        className="flex flex-col gap-4"
+        className="flex min-w-0 flex-col gap-4"
       >
         <legend className="text-ink mb-1 text-sm font-medium">
           Amount
@@ -173,7 +173,7 @@ export function DonationForm({ initialPurpose }: { initialPurpose?: DonationPurp
           )}
         </Field>
 
-        <p id="dn-amount-hint" className="text-slate text-sm">
+        <p id="dn-amount-hint" aria-live="polite" aria-atomic="true" className="text-slate text-sm">
           Minimum donation: {formatMoney(min, currency)}.
         </p>
         {err("amountMinor") ? (
@@ -238,7 +238,7 @@ export function DonationForm({ initialPurpose }: { initialPurpose?: DonationPurp
         </Field>
       </div>
 
-      <fieldset className="flex flex-col gap-3">
+      <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="text-ink mb-1 text-sm font-medium">Recognition and updates</legend>
         <label className="flex items-start gap-3 text-[0.9375rem]">
           <Checkbox id="dn-anonymous" name="anonymous" onChange={form.bind("anonymous")} />

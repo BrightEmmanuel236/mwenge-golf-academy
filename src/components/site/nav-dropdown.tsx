@@ -78,13 +78,16 @@ export function NavDropdown({
         className={cn(
           appearance === "button"
             ? buttonVariants({ variant: "secondary", size: "default" })
-            : "text-ink hover:text-canopy inline-flex h-11 items-center gap-1 text-[0.9375rem] font-medium transition-colors",
+            : "text-ink hover:text-canopy focus-visible:ring-canopy focus-visible:ring-offset-ivory inline-flex h-11 items-center gap-1 rounded-sm px-1 text-[0.9375rem] font-medium transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none",
           appearance === "link" && isActive && "text-canopy",
         )}
       >
         {label}
         <ChevronDown
-          className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
+          className={cn(
+            "size-4 motion-safe:transition-transform motion-safe:duration-200",
+            open && "rotate-180",
+          )}
           aria-hidden="true"
         />
       </button>
@@ -102,7 +105,7 @@ export function NavDropdown({
               <Link
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="hover:bg-sand block rounded-md px-3 py-3 transition-colors"
+                className="hover:bg-sand focus-visible:ring-canopy focus-visible:ring-offset-white block rounded-md px-3 py-3 transition-colors focus-visible:ring-3 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <span className="text-fairway block text-[0.9375rem] font-medium">
                   {item.label}
