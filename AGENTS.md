@@ -35,3 +35,5 @@
 - Never import a `*.server.ts` file from browser code. Never reorder or weaken the staff-area gate or the
   rule that a save is only reported when the database confirmed it.
 - Small pull requests, each with the template filled in. Run `bun run build` before pushing.
+
+- Route-matching unit tests use the real generated child routes with a minimal mocked root; visual root assets and layout behaviour are outside their scope, avoiding filesystem restrictions on symlinked fonts.

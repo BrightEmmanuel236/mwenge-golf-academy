@@ -1,6 +1,17 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Match the real generated children without loading the visual root's CSS/font assets.
+// Root layout behaviour is outside these route-matching-only tests.
+vi.mock("@/routes/__root", async () => {
+  const { createRootRoute } = await import("@tanstack/react-router");
+  return {
+    Route: createRootRoute(),
+    ErrorComponent: () => null,
+    NotFoundComponent: () => null,
+  };
+});
 
 import { routeTree } from "@/routeTree.gen";
 

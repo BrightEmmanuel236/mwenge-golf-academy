@@ -70,3 +70,10 @@ Open:
 - [x] First super-admin assigned and verified on the live database (emmanuelbright236@gmail.com, 2026-11-10). First sign-in and MFA setup still need the owner's smoke test.
 
 - [x] B3 patch installed (Claude). Open: apply b3_hardening.sql (needs approval), turn off public sign-ups, confirm TOTP MFA, create first super-admin.
+
+## AI Studio Phase 1 review (2026-12-15)
+- [x] Current checkout contains AI Studio commit ca667bd; reviewed contact helpers, enquiry payload and sample gate against PRD 4.13, W1, 7.7 and 10.4.
+- [x] Added focused tests for contact helpers, WhatsApp-only contact rendering and talent list/detail sample filtering; isolated existing route-matching tests from visual root assets.
+- [x] Full suite: 297 tests pass (24 files), including 18 new tests; automatic post-change typecheck passes. Production compilation verified before closing.
+- [x] Review findings and unverified runtime/deployment checks recorded in docs/PHASE-1-REVIEW.md.
+- Review limitations: no live Supabase RPC/email submission, Vercel deployment or browser hydration check in this task.
