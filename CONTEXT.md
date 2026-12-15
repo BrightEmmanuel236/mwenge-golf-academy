@@ -12,7 +12,7 @@ merged change**; AI Studio and anyone else should read it before starting work.
 | Google AI Studio | Builds frontend and feature code from Claude's prompt, on a branch. Never writes SQL.                                                                                                   |
 | GitHub           | Single source of truth. Work arrives as pull requests into `main`. CI checks every one.                                                                                                 |
 | Vercel           | Builds a preview for each pull request and deploys `main` to production.                                                                                                                |
-| Lovable          | Passive mirror of GitHub (no credits left). Do not rely on it to build anything.                                                                                                        |
+| Lovable          | Actively connected to `main` (with direct-commit bypass) and has full Supabase/backend access alongside Claude, while Google AI Studio handles heavy codebase and frontend work on `ai/<short-name>` branches via pull requests.                                                                                                        |
 
 ## The loop
 
