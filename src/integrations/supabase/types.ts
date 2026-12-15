@@ -26,6 +26,7 @@ export type Database = {
           reference: string
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           topic: Database["public"]["Enums"]["contact_topic"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_person_id?: string | null
           created_at?: string
@@ -117,6 +119,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -153,6 +156,7 @@ export type Database = {
           template: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -203,6 +207,7 @@ export type Database = {
           submitted_phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           audience: Database["public"]["Enums"]["audience_type"]
           child_age?: number | null
@@ -274,6 +279,7 @@ export type Database = {
           submitted_phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_person_id: string
           created_at?: string
@@ -331,6 +337,7 @@ export type Database = {
           quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           condition: Database["public"]["Enums"]["equipment_condition"]
           created_at?: string
@@ -367,6 +374,7 @@ export type Database = {
           last_value: number
           year: number
         }
+        ComputedFields: never
         Insert: {
           kind: string
           last_value?: number
@@ -395,6 +403,7 @@ export type Database = {
           submitted_phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_person_id: string
           created_at?: string
@@ -442,6 +451,7 @@ export type Database = {
           key_hash: string
           key_kind: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -463,6 +473,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -513,7 +524,7 @@ export type Database = {
       list_emails_to_retry: { Args: { _limit: number }; Returns: Json }
       next_reference: { Args: { _kind: string }; Returns: string }
       staff_directory: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           user_id: string
