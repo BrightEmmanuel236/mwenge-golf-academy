@@ -28,6 +28,59 @@ export const site = {
   },
 } as const;
 
+export const trimNonEmpty = (value: string | null | undefined): string | null => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+};
+
+export const safeExternalUrl = (value: string | null | undefined): string | null => {
+  const trimmed = trimNonEmpty(value);
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+};
+
+export const telHref = (phone: string): string | null => {
+  const stripped = phone.replace(/[^\d+]/g, "");
+  return stripped.length > 0 ? `tel:${stripped}` : null;
+};
+
+export const whatsappLink = (
+  whatsapp: string,
+): { href: string | null; label: string; isExternal: boolean } => {
+  const external = safeExternalUrl(whatsapp);
+  if (external) return { href: external, label: "WhatsApp", isExternal: true };
+  const digits = whatsapp.replace(/\D/g, "");
+  return {
+    href: digits.length > 0 ? `https://wa.me/${digits}` : null,
+    label: `WhatsApp: ${whatsapp}`,
+    isExternal: digits.length > 0,
+  };
+};
+
+const socialLabels = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  x: "X",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+} as const satisfies Record<keyof typeof site.social, string>;
+
+export function getSocialLinks(): Array<{
+  key: keyof typeof site.social;
+  label: string;
+  href: string;
+}> {
+  return (Object.keys(socialLabels) as Array<keyof typeof site.social>).flatMap((key) => {
+    const href = safeExternalUrl(site.social[key]);
+    return href ? [{ key, label: socialLabels[key], href }] : [];
+  });
+}
+
 export type NavLinkItem = { label: string; href: string; description?: string };
 export type NavGroupItem = { label: string; children: NavLinkItem[] };
 export type NavItem = NavLinkItem | NavGroupItem;

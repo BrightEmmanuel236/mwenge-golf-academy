@@ -1,5 +1,5 @@
 import type { AcademyEvent, NewsPost } from "@/lib/content/types";
-import { site } from "@/lib/site";
+import { getSocialLinks, site, trimNonEmpty } from "@/lib/site";
 
 type JsonLd = Record<string, unknown>;
 
@@ -22,8 +22,9 @@ const publisher = (): JsonLd => ({
 
 /** The academy as a sports organization. Optional details appear only once the client supplies them. */
 export function organizationJsonLd(): JsonLd {
-  const sameAs = Object.values(site.social).filter((value): value is string => Boolean(value));
-  const { email, phone } = site.contact;
+  const sameAs = getSocialLinks().map((item) => item.href);
+  const email = trimNonEmpty(site.contact.email);
+  const phone = trimNonEmpty(site.contact.phone);
   return {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",

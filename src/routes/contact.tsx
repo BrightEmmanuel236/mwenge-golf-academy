@@ -6,12 +6,19 @@ import { Section } from "@/components/layout/section";
 import { ContactForm } from "@/components/site/contact-form";
 import { ContentPending } from "@/components/site/content-pending";
 import { pageHead } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { getSocialLinks, site, telHref, trimNonEmpty, whatsappLink } from "@/lib/site";
 import { ErrorComponent, NotFoundComponent } from "./__root";
 
 function ContactPage() {
-  const { contact } = site;
-  const hasDetails = Boolean(contact.email || contact.phone || contact.whatsapp || contact.address);
+  const email = trimNonEmpty(site.contact.email);
+  const phone = trimNonEmpty(site.contact.phone);
+  const phoneLink = phone ? telHref(phone) : null;
+  const whatsappRaw = trimNonEmpty(site.contact.whatsapp);
+  const whatsapp = whatsappRaw ? whatsappLink(whatsappRaw) : null;
+  const address = trimNonEmpty(site.contact.address);
+  const safeguardingEmail = trimNonEmpty(site.contact.safeguardingEmail);
+  const socialLinks = getSocialLinks();
+  const hasDetails = Boolean(email || phone || whatsappRaw || address);
   return (
     <>
       <PageHeader
@@ -31,33 +38,70 @@ function ContactPage() {
               <h2 className="text-2xl">Contact details</h2>
               {hasDetails ? (
                 <ul className="mt-4 flex flex-col gap-2">
-                  {contact.email ? (
+                  {email ? (
                     <li>
                       <a
                         className="text-canopy underline underline-offset-4"
-                        href={`mailto:${contact.email}`}
+                        href={`mailto:${email}`}
                       >
-                        {contact.email}
+                        {email}
                       </a>
                     </li>
                   ) : null}
-                  {contact.phone ? (
+                  {phone ? (
                     <li>
-                      <a
-                        className="text-canopy underline underline-offset-4"
-                        href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                      >
-                        {contact.phone}
-                      </a>
+                      {phoneLink ? (
+                        <a className="text-canopy underline underline-offset-4" href={phoneLink}>
+                          {phone}
+                        </a>
+                      ) : (
+                        <span>{phone}</span>
+                      )}
                     </li>
                   ) : null}
-                  {contact.address ? <li>{contact.address}</li> : null}
+                  {whatsapp ? (
+                    <li>
+                      {whatsapp.href ? (
+                        <a
+                          className="text-canopy underline underline-offset-4"
+                          href={whatsapp.href}
+                          target={whatsapp.isExternal ? "_blank" : undefined}
+                          rel={whatsapp.isExternal ? "noopener noreferrer" : undefined}
+                        >
+                          {whatsapp.label}
+                          {whatsapp.isExternal ? (
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          ) : null}
+                        </a>
+                      ) : (
+                        <span>{whatsapp.label}</span>
+                      )}
+                    </li>
+                  ) : null}
+                  {address ? <li>{address}</li> : null}
                 </ul>
               ) : (
                 <div className="mt-4">
                   <ContentPending what="Email, phone, WhatsApp and address, plus a map and opening hours." />
                 </div>
               )}
+              {socialLinks.length > 0 ? (
+                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2" aria-label="Social media">
+                  {socialLinks.map((social) => (
+                    <li key={social.key}>
+                      <a
+                        className="text-canopy underline underline-offset-4"
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {social.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
 
             <div className="bg-sand rounded-md p-6">
@@ -66,13 +110,13 @@ function ContactPage() {
                 If you are worried about the safety of a young person, tell the academy straight
                 away.
               </p>
-              {contact.safeguardingEmail ? (
+              {safeguardingEmail ? (
                 <p className="mt-3">
                   <a
                     className="text-canopy underline underline-offset-4"
-                    href={`mailto:${contact.safeguardingEmail}`}
+                    href={`mailto:${safeguardingEmail}`}
                   >
-                    {contact.safeguardingEmail}
+                    {safeguardingEmail}
                   </a>
                 </p>
               ) : (

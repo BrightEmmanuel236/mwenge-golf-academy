@@ -93,6 +93,7 @@ export function SmartImage(props: SmartImageProps) {
   } = props;
   const config = roles[role];
   const alt = props.decorative ? "" : props.alt;
+  const cleanSrc = src?.trim() || null;
 
   return (
     <div
@@ -103,7 +104,7 @@ export function SmartImage(props: SmartImageProps) {
         className,
       )}
     >
-      {src ? (
+      {cleanSrc ? (
         <picture>
           {variants && variants.length > 0
             ? (["avif", "webp"] as const).map((format) => {
@@ -119,7 +120,7 @@ export function SmartImage(props: SmartImageProps) {
               })
             : null}
           <img
-            src={src}
+            src={cleanSrc}
             {...(variants && variants.length > 0
               ? { srcSet: variantSrcSet(variants, "fallback") ?? "" }
               : {})}

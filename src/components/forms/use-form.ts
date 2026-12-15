@@ -48,7 +48,21 @@ export function useForm({
   const summaryRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    if (Object.keys(errors).length > 0) summaryRef.current?.focus();
+    if (Object.keys(errors).length === 0) return;
+    const node = summaryRef.current;
+    if (!node) return;
+    if (typeof node.scrollIntoView === "function") {
+      const reducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      node.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "nearest",
+      });
+      node.focus({ preventScroll: true });
+    } else {
+      node.focus();
+    }
   }, [errors]);
 
   const setValue = React.useCallback((key: string, value: string | boolean) => {

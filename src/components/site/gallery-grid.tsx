@@ -95,12 +95,18 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   alt={current.media.alt}
                   className="max-h-[75vh] w-auto max-w-full rounded-md object-contain"
                 />
-                <figcaption className="text-ivory/90 text-center text-sm">
-                  {current.media.caption ? <span>{current.media.caption}</span> : null}
-                  {current.media.credit ? (
-                    <span className="block text-ivory/70">Photo: {current.media.credit}</span>
-                  ) : null}
-                </figcaption>
+                {current.media.caption?.trim() || current.media.credit?.trim() ? (
+                  <figcaption className="text-ivory/90 text-center text-sm">
+                    {current.media.caption?.trim() ? (
+                      <span>{current.media.caption.trim()}</span>
+                    ) : null}
+                    {current.media.credit?.trim() ? (
+                      <span className="block text-ivory/70">
+                        Photo: {current.media.credit.trim()}
+                      </span>
+                    ) : null}
+                  </figcaption>
+                ) : null}
               </figure>
             ) : null}
             {visible.length > 1 ? (

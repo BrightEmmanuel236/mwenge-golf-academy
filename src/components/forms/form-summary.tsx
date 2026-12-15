@@ -1,6 +1,8 @@
 import * as React from "react";
 import { fieldId, type FormErrors } from "./use-form";
 
+const nonFieldKeys = new Set(["form", "website", "audience", "programSlug"]);
+
 /** Error summary shown above a form after a failed submit. It receives focus (see useForm). */
 export function FormSummary({
   errors,
@@ -18,15 +20,19 @@ export function FormSummary({
       ref={summaryRef}
       tabIndex={-1}
       role="alert"
-      className="border-danger rounded-md border bg-white p-4 text-sm outline-offset-2"
+      className="border-danger scroll-mt-28 rounded-md border bg-white p-4 text-sm outline-offset-2"
     >
       <p className="text-danger font-semibold">Please fix the following:</p>
       <ul className="mt-2 list-disc pl-5">
         {keys.map((key) => (
           <li key={key}>
-            <a className="underline" href={`#${fieldId(prefix, key)}`}>
-              {errors[key]}
-            </a>
+            {nonFieldKeys.has(key) ? (
+              <span>{errors[key]}</span>
+            ) : (
+              <a className="underline" href={`#${fieldId(prefix, key)}`}>
+                {errors[key]}
+              </a>
+            )}
           </li>
         ))}
       </ul>

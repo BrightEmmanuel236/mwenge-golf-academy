@@ -32,7 +32,9 @@ import type {
  */
 
 export async function getPrograms(): Promise<Program[]> {
-  return excludeSamples(programs).filter((p) => p.status === "published").sort((a, b) => a.sortOrder - b.sortOrder);
+  return excludeSamples(programs)
+    .filter((p) => p.status === "published")
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function getProgramBySlug(slug: string): Promise<Program | null> {
@@ -94,7 +96,7 @@ export async function getPartners(): Promise<Partner[]> {
 
 /** Talent profiles appear only when approved and covered by valid consent. */
 export async function getPublishedTalents(now: Date = new Date()): Promise<TalentProfile[]> {
-  return talents.filter((t) => canPublishTalent(t, now));
+  return excludeSamples(talents).filter((t) => canPublishTalent(t, now));
 }
 
 export async function getTalentBySlug(
@@ -124,6 +126,7 @@ export async function getPublicTalentBySlug(
 export function filterPublishableGallery(items: GalleryItem[], now: Date): GalleryItem[] {
   return items.filter(
     (item) =>
+      Boolean(item.media.src?.trim()) &&
       isAuthenticAcademyMedia(item.media) &&
       hasValidLicence(item.media) &&
       canPublishMinorMedia(item.media, item.consent ?? null, now),
@@ -141,6 +144,7 @@ export function listSampleContent(): string[] {
     ...events.filter((e) => e.isSample).map((e) => `event:${e.slug}`),
     ...news.filter((n) => n.isSample).map((n) => `news:${n.slug}`),
     ...equipmentNeeds.filter((n) => n.isSample).map((n) => `equipment:${n.item}`),
+    ...talents.filter((t) => t.isSample).map((t) => `talent:${t.slug}`),
   ];
 }
 
@@ -148,10 +152,15 @@ export function listSampleContent(): string[] {
  * Sample-content gate. Sample items (isSample) render in development and preview builds only.
  * A production build hides them unless VITE_SHOW_SAMPLE_CONTENT is "true" (design review only).
  */
-export function sampleContentAllowed(
-  env: { DEV?: boolean; VITE_SHOW_SAMPLE_CONTENT?: string } = import.meta.env,
-): boolean {
-  return Boolean(env.DEV) || env.VITE_SHOW_SAMPLE_CONTENT === "true";
+export function sampleContentAllowed(env?: {
+  DEV?: boolean;
+  VITE_SHOW_SAMPLE_CONTENT?: string;
+}): boolean {
+  const dev = env ? Boolean(env.DEV) : Boolean(import.meta.env.DEV);
+  const showSamples = env
+    ? env.VITE_SHOW_SAMPLE_CONTENT === "true"
+    : import.meta.env["VITE_SHOW_SAMPLE_CONTENT"] === "true";
+  return dev || showSamples;
 }
 
 export function excludeSamples<T extends { isSample?: boolean }>(
