@@ -37,3 +37,5 @@
 - Small pull requests, each with the template filled in. Run `bun run build` before pushing.
 
 - Route-matching unit tests use the real generated child routes with a minimal mocked root; visual root assets and layout behaviour are outside their scope, avoiding filesystem restrictions on symlinked fonts.
+
+- B4 media server functions use the caller's session for metadata and consent access; elevated Storage writes occur only after RLS authorizes a draft, and only sanitized pixels enter the private image bucket. Public delivery rechecks the bounded publication RPC and never exposes private paths or signed preview URLs.

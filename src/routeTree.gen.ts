@@ -34,6 +34,7 @@ import { Route as SupportEquipmentRouteImport } from './routes/support.equipment
 import { Route as SupportSponsorRouteImport } from './routes/support.sponsor'
 import { Route as AdminKindIndexRouteImport } from './routes/admin.$kind.index'
 import { Route as AdminKindReferenceRouteImport } from './routes/admin.$kind.$reference'
+import { Route as ApiMediaIdRouteImport } from './routes/api.media.$id'
 import { Route as ImpactTalentsSlugRouteImport } from './routes/impact.talents.$slug'
 import { Route as SupportDonateIndexRouteImport } from './routes/support.donate.index'
 import { Route as SupportDonateThankYouRouteImport } from './routes/support.donate.thank-you'
@@ -163,6 +164,11 @@ const AdminKindReferenceRoute = AdminKindReferenceRouteImport.update({
   path: '/$kind/$reference',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiMediaIdRoute = ApiMediaIdRouteImport.update({
+  id: '/api/media/$id',
+  path: '/api/media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactTalentsSlugRoute = ImpactTalentsSlugRouteImport.update({
   id: '/impact/talents/$slug',
   path: '/impact/talents/$slug',
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/programs/': typeof ProgramsIndexRoute
   '/support/': typeof SupportIndexRoute
   '/admin/$kind/$reference': typeof AdminKindReferenceRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/impact/talents/$slug': typeof ImpactTalentsSlugRoute
   '/support/donate/thank-you': typeof SupportDonateThankYouRoute
   '/admin/$kind/': typeof AdminKindIndexRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/programs': typeof ProgramsIndexRoute
   '/support': typeof SupportIndexRoute
   '/admin/$kind/$reference': typeof AdminKindReferenceRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/impact/talents/$slug': typeof ImpactTalentsSlugRoute
   '/support/donate/thank-you': typeof SupportDonateThankYouRoute
   '/admin/$kind': typeof AdminKindIndexRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/programs/': typeof ProgramsIndexRoute
   '/support/': typeof SupportIndexRoute
   '/admin/$kind/$reference': typeof AdminKindReferenceRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/impact/talents/$slug': typeof ImpactTalentsSlugRoute
   '/support/donate/thank-you': typeof SupportDonateThankYouRoute
   '/admin/$kind/': typeof AdminKindIndexRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/support/'
     | '/admin/$kind/$reference'
+    | '/api/media/$id'
     | '/impact/talents/$slug'
     | '/support/donate/thank-you'
     | '/admin/$kind/'
@@ -325,6 +335,7 @@ export interface FileRouteTypes {
     | '/programs'
     | '/support'
     | '/admin/$kind/$reference'
+    | '/api/media/$id'
     | '/impact/talents/$slug'
     | '/support/donate/thank-you'
     | '/admin/$kind'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/programs/'
     | '/support/'
     | '/admin/$kind/$reference'
+    | '/api/media/$id'
     | '/impact/talents/$slug'
     | '/support/donate/thank-you'
     | '/admin/$kind/'
@@ -383,6 +395,7 @@ export interface RootRouteChildren {
   NewsIndexRoute: typeof NewsIndexRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
   SupportIndexRoute: typeof SupportIndexRoute
+  ApiMediaIdRoute: typeof ApiMediaIdRoute
   ImpactTalentsSlugRoute: typeof ImpactTalentsSlugRoute
   SupportDonateThankYouRoute: typeof SupportDonateThankYouRoute
   SupportDonateIndexRoute: typeof SupportDonateIndexRoute
@@ -565,6 +578,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminKindReferenceRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/media/$id': {
+      id: '/api/media/$id'
+      path: '/api/media/$id'
+      fullPath: '/api/media/$id'
+      preLoaderRoute: typeof ApiMediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact/talents/$slug': {
       id: '/impact/talents/$slug'
       path: '/impact/talents/$slug'
@@ -627,6 +647,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsIndexRoute: NewsIndexRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
   SupportIndexRoute: SupportIndexRoute,
+  ApiMediaIdRoute: ApiMediaIdRoute,
   ImpactTalentsSlugRoute: ImpactTalentsSlugRoute,
   SupportDonateThankYouRoute: SupportDonateThankYouRoute,
   SupportDonateIndexRoute: SupportDonateIndexRoute,
