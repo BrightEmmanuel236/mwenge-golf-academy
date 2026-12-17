@@ -77,3 +77,8 @@ Open:
 - [x] Full suite: 297 tests pass (24 files), including 18 new tests; automatic post-change typecheck passes. Production compilation verified before closing.
 - [x] Review findings and unverified runtime/deployment checks recorded in docs/PHASE-1-REVIEW.md.
 - Review limitations: no live Supabase RPC/email submission, Vercel deployment or browser hydration check in this task.
+
+## B4 authorized backend implementation
+- [ ] Apply private Storage, media/consent schema, MFA/role policies and audit gates (PRD §§7.3–7.7, 8.2, 9.2).
+- [ ] Add metadata-stripping upload, typed admin/public helpers and Phase 3 contract.
+- [ ] Exercise consent, permissions and upload invariants; run tests and compilation; document verification limits.
