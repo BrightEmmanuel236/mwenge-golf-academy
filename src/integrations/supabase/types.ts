@@ -368,6 +368,157 @@ export type Database = {
           },
         ]
       }
+      media_assets: {
+        Row: {
+          alt_text: string
+          approved_at: string | null
+          approved_by: string | null
+          caption: string
+          category: string
+          consent_status: string
+          created_at: string
+          created_by: string
+          credit: string
+          focal_x: number
+          focal_y: number
+          height: number
+          id: string
+          is_minor: boolean
+          license_ref: string
+          reference: string | null
+          safeguarding_approved: boolean
+          source: string
+          status: string
+          storage_path: string
+          tags: string[]
+          title: string
+          updated_at: string
+          upload_ready: boolean
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt_text: string
+          approved_at?: string | null
+          approved_by?: string | null
+          caption?: string
+          category?: string
+          consent_status?: string
+          created_at?: string
+          created_by?: string
+          credit?: string
+          focal_x?: number
+          focal_y?: number
+          height: number
+          id?: string
+          is_minor?: boolean
+          license_ref?: string
+          reference?: never
+          safeguarding_approved?: boolean
+          source?: string
+          status?: string
+          storage_path: string
+          tags?: string[]
+          title: string
+          updated_at?: string
+          upload_ready?: boolean
+          width: number
+        }
+        Update: {
+          alt_text?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          caption?: string
+          category?: string
+          consent_status?: string
+          created_at?: string
+          created_by?: string
+          credit?: string
+          focal_x?: number
+          focal_y?: number
+          height?: number
+          id?: string
+          is_minor?: boolean
+          license_ref?: string
+          reference?: never
+          safeguarding_approved?: boolean
+          source?: string
+          status?: string
+          storage_path?: string
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          upload_ready?: boolean
+          width?: number
+        }
+        Relationships: []
+      }
+      media_consents: {
+        Row: {
+          created_at: string
+          created_by: string
+          document_path: string
+          document_ready: boolean
+          expires_on: string
+          guardian_name: string
+          id: string
+          media_id: string
+          photo_scope: boolean
+          reference: string | null
+          relationship: string
+          signed_on: string
+          updated_at: string
+          verified_at: string | null
+          verified_by: string | null
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          document_path: string
+          document_ready?: boolean
+          expires_on: string
+          guardian_name: string
+          id?: string
+          media_id: string
+          photo_scope?: boolean
+          reference?: never
+          relationship: string
+          signed_on: string
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+          withdrawn_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          document_path?: string
+          document_ready?: boolean
+          expires_on?: string
+          guardian_name?: string
+          id?: string
+          media_id?: string
+          photo_scope?: boolean
+          reference?: never
+          relationship?: string
+          signed_on?: string
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_consents_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: true
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reference_counter: {
         Row: {
           kind: string
@@ -523,6 +674,22 @@ export type Database = {
       get_submission_for_email: { Args: { _reference: string }; Returns: Json }
       list_emails_to_retry: { Args: { _limit: number }; Returns: Json }
       next_reference: { Args: { _kind: string }; Returns: string }
+      published_media: {
+        Args: { _category?: string; _id?: string; _offset?: number }
+        Returns: {
+          alt_text: string
+          caption: string
+          category: string
+          credit: string
+          focal_x: number
+          focal_y: number
+          height: number
+          id: string
+          source: string
+          title: string
+          width: number
+        }[]
+      }
       staff_directory: {
         Args: Record<PropertyKey, never>
         Returns: {
