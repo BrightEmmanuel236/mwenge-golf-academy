@@ -7,8 +7,12 @@ const mediaSession = createMiddleware({ type: "function" }).client(async ({ next
   const { supabase } = await import("@/integrations/supabase/client");
   const { data } = await supabase.auth.getSession();
   return next({ headers: data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {} });
+}).server(async ({ next }) => {
+  const { setResponseHeader } = await import("@tanstack/react-start/server");
+  setResponseHeader("Cache-Control", "private, no-store");
+  return next();
 });
-const auth = [mediaSession, requireSupabaseAuth];
+const auth = [mediaSession, requireSupabaseAuth] as const;
 export const uploadMedia = createServerFn({ method: "POST" }).middleware(auth)
   .inputValidator(parseMediaUpload).handler(async ({ data, context }) => {
     const { storeMedia } = await import("./media/storage.server");
