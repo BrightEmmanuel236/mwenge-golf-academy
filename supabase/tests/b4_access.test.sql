@@ -78,7 +78,7 @@ do $$ begin
  reset role;
  perform pg_temp.b4_as('content');
  begin update public.media_assets set status='published' where is_minor; raise exception 'FAIL: content publishes minors'; exception when raise_exception then if sqlerrm='FAIL: content publishes minors' then raise; end if; end;
- select pg_temp.b4_assert((select count(*)=0 from public.media_consents),'content cannot read consent');
+ perform pg_temp.b4_assert((select count(*)=0 from public.media_consents),'content cannot read consent');
  reset role;
 end $$;
 -- Adults can be verified and published by content staff; descriptive edits revoke minor clearance.
@@ -106,10 +106,10 @@ select pg_temp.b4_assert(not exists(select 1 from public.audit_log where table_n
 insert into storage.objects(bucket_id,name) select 'media-originals',storage_path from public.media_assets;
 insert into storage.objects(bucket_id,name) select 'consent-documents',document_path from public.media_consents;
 do $$ declare n int; begin
- perform pg_temp.b4_as('content'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=2,'content can preview processed images but not consent files');
+ perform pg_temp.b4_as('content'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=0,'staff cannot sign or read objects directly');
  begin insert into storage.objects(bucket_id,name) values('media-originals','raw-exif.webp'); raise exception 'FAIL: direct raw Storage upload'; exception when insufficient_privilege then null; end;
  reset role;
- perform pg_temp.b4_as('lead'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=3,'lead can preview consent documents'); reset role;
+ perform pg_temp.b4_as('lead'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=0,'lead uses checked server previews only'); reset role;
  perform pg_temp.b4_as('lead','aal1'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=0,'aal1 Storage read denied'); reset role;
  perform pg_temp.b4_as(null,'aal1','anon'); select count(*) into n from storage.objects; perform pg_temp.b4_assert(n=0,'public Storage read denied'); reset role;
 end $$;

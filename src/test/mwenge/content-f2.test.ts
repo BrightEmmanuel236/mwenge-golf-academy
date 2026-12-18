@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("@/lib/media.functions", () => ({ getPublishedMediaList: vi.fn(async () => ({ ok: true, data: [] })) }));
 import { toPublicTalent, type ConsentRecord, type TalentProfile } from "@/lib/content/consent";
 import {
   filterPublishableGallery,

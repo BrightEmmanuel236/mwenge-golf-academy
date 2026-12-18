@@ -67,3 +67,7 @@ export function parseConsentUpload(input: unknown) {
     throw new Error("Upload a signed PDF up to 5 MB.");
   return { file, metadata: consentMetadataSchema.parse(JSON.parse(String(input.get("metadata")))) };
 }
+
+export const publishedMediaListSchema = z.object({
+  category: z.enum(mediaCategories).optional(), page: z.number().int().min(0).max(400).default(0),
+}).strict();

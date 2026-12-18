@@ -1,6 +1,6 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { consentActionSchema, mediaActionSchema, mediaEditSchema, mediaIdSchema, mediaListSchema, parseConsentUpload, parseMediaUpload } from "./media/schemas";
+import { consentActionSchema, mediaActionSchema, mediaEditSchema, mediaIdSchema, mediaListSchema, parseConsentUpload, parseMediaUpload, publishedMediaListSchema } from "./media/schemas";
 
 // Scoped bearer attachment: leaves the existing app-wide CSRF and staff gate unchanged.
 const mediaSession = createMiddleware({ type: "function" }).client(async ({ next }) => {
@@ -54,4 +54,13 @@ export const changeMediaConsent = createServerFn({ method: "POST" }).middleware(
 export const getConsentDocument = createServerFn({ method: "GET" }).middleware(auth)
   .inputValidator((v: unknown) => mediaIdSchema.parse(v)).handler(async ({ data, context }) => {
     const { previewConsent } = await import("./media/admin.server"); return previewConsent(context.supabase, data.id);
+  });
+
+/** Public, consent-filtered DTOs only. No private paths, consent records or approver identities. */
+export const getPublishedMediaList = createServerFn({ method: "GET" })
+  .inputValidator((v: unknown) => publishedMediaListSchema.parse(v)).handler(async ({ data }) => {
+    const { setResponseHeader } = await import("@tanstack/react-start/server");
+    setResponseHeader("Cache-Control", "no-store");
+    const { listPublishedMedia } = await import("./media/public.server");
+    return listPublishedMedia(data);
   });

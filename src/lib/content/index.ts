@@ -16,6 +16,8 @@ import {
   talents,
 } from "./fixtures";
 import { hasValidLicence, isAuthenticAcademyMedia } from "./media";
+import { getPublishedMediaList } from "@/lib/media.functions";
+import { toPublishedGalleryItem } from "@/lib/media/public";
 import type {
   AcademyEvent,
   EquipmentNeed,
@@ -134,7 +136,11 @@ export function filterPublishableGallery(items: GalleryItem[], now: Date): Galle
 }
 
 export async function getGalleryItems(now: Date = new Date()): Promise<GalleryItem[]> {
-  return filterPublishableGallery(galleryItems, now);
+  const published = await getPublishedMediaList({ data: { category: "gallery" } });
+  return [
+    ...filterPublishableGallery(galleryItems, now),
+    ...(published.ok ? published.data.map(toPublishedGalleryItem) : []),
+  ];
 }
 
 /** Items that must be replaced before launch; used by the launch checklist. */

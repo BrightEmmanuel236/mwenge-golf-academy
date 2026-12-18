@@ -37,7 +37,8 @@ export async function actOnMedia(db: Db, input: z.output<typeof mediaActionSchem
 export async function previewMedia(db: Db, id: string): Promise<MediaResult<{ url: string; expiresIn: number }>> {
   const record = await getMedia(db, id);
   if (!record.ok || !record.data.upload_ready) return fail("The private preview is unavailable.");
-  const { data, error } = await db.storage.from(MEDIA_BUCKET).createSignedUrl(record.data.storage_path, PREVIEW_SECONDS);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.storage.from(MEDIA_BUCKET).createSignedUrl(record.data.storage_path, PREVIEW_SECONDS);
   return error ? fail("The private preview is unavailable.") : { ok: true, data: { url: data.signedUrl, expiresIn: PREVIEW_SECONDS } };
 }
 /** id is a MEDIA id, never exposes a consent to a content manager. */
@@ -54,6 +55,7 @@ export async function actOnConsent(db: Db, userId: string, input: z.output<typeo
 export async function previewConsent(db: Db, id: string): Promise<MediaResult<{ url: string; expiresIn: number }>> {
   const { data: record, error: lookup } = await db.from("media_consents").select("document_path,document_ready").eq("id", id).maybeSingle();
   if (lookup || !record?.document_ready) return fail("The consent document is not accessible.");
-  const { data, error } = await db.storage.from(CONSENT_BUCKET).createSignedUrl(record.document_path, PREVIEW_SECONDS, { download: "consent.pdf" });
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.storage.from(CONSENT_BUCKET).createSignedUrl(record.document_path, PREVIEW_SECONDS, { download: "consent.pdf" });
   return error ? fail("The consent document is not accessible.") : { ok: true, data: { url: data.signedUrl, expiresIn: PREVIEW_SECONDS } };
 }

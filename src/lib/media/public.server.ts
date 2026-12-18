@@ -17,3 +17,13 @@ export async function deliverMedia(id: string): Promise<Response> {
   if (!await publishedMedia(id)) return new Response("Not found", { status: 404, headers });
   return new Response(data, { headers: { ...headers, "Content-Type": "image/webp" } });
 }
+
+export async function listPublishedMedia(input: { category?: string | undefined; page: number }): Promise<import("./schemas").MediaResult<PublishedMedia[]>> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.rpc("published_media", { ...(input.category ? { _category: input.category } : {}), _offset: input.page * 25 });
+    return error ? { ok: false, message: "Published media is temporarily unavailable." } : { ok: true, data };
+  } catch {
+    return { ok: false, message: "Published media is temporarily unavailable." };
+  }
+}
