@@ -98,6 +98,16 @@ update public.media_assets set safeguarding_approved=true where is_minor; update
 update public.media_consents set withdrawn_at=now(); reset role;
 select pg_temp.b4_assert((select status='draft' and not safeguarding_approved from public.media_assets where is_minor),'withdrawal immediately unpublishes');
 select pg_temp.b4_assert((select count(*)=0 from public.published_media((select id from b4_ids where kind='minor'))),'withdrawn media excluded');
+-- A replacement PDF immediately invalidates the prior revision and its approval.
+select pg_temp.b4_as('lead');
+update public.media_consents set document_path=id::text||'/00000000-0000-4000-8000-000000000099.pdf', withdrawn_at=null;
+select pg_temp.b4_assert((select not document_ready and verified_by is null and verified_at is null from public.media_consents),'replacement requires document and verification');
+reset role;
+select pg_temp.b4_as('none','aal2','service_role');
+select pg_temp.b4_assert((select count(*)=0 from public.finalize_media_consent((select id from b4_ids where kind='consent'),'wrong.pdf',(select id from b4_users where label='lead'))),'stale revision cannot finalize');
+select pg_temp.b4_assert((select count(*)=1 from public.finalize_media_consent((select id from b4_ids where kind='consent'),(select document_path from public.media_consents),(select id from b4_users where label='lead'))),'matching revision finalizes');
+reset role;
+select pg_temp.b4_assert(not has_function_privilege('authenticated','public.finalize_media_consent(uuid,text,uuid)','execute'),'only server confirms consent files');
 -- Audit records exist and contain no guardian name or minor descriptive text.
 select pg_temp.b4_assert((select count(*)>0 from public.audit_log where table_name='media_assets' and field='created'),'create audited');
 select pg_temp.b4_assert((select count(*)>0 from public.audit_log where table_name='media_assets' and field='safeguarding_approved' and is_safeguarding),'clearance audited as restricted');

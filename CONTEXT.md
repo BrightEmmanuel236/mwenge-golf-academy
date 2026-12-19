@@ -43,12 +43,13 @@ Supabase (Postgres, Auth, Row Level Security), Resend (email), Vercel (hosting).
 
 Tables (all with Row Level Security): `user_roles`, `contact_person`, `enquiry`, `contact_message`, `sponsor_enquiry`,
 `equipment_pledge`, `equipment_pledge_item`, `reference_counter`, `submission_throttle`, `email_log`, `audit_log`.
+B4 additionally adds `media_assets`, `media_consents` and two private Storage buckets.
 Roles: `super_admin`, `academy_admin`, `content_manager`, `safeguarding_lead`. Role helpers live in the `private`
 schema. Public visitors reach no table directly; the server uses database functions (`submit_*`, `claim_email`,
 `finish_email`, `list_emails_to_retry`, `get_submission_for_email`). `audit_log` is append-only. Safeguarding reports
 are restricted to the Safeguarding Lead and Super Administrator. Child details are never put in email.
 Applied migrations: `b1_public_forms`, `b2_email_and_safeguarding`, Lovable's B3-core (`20261106121130`), `b3_hardening`.
-SQL sources and tests are in `supabase/drafts` and `supabase/tests` (changed by Claude only).
+SQL sources and tests are in `supabase/drafts` and `supabase/tests`. The owner authorized Lovable to apply B4 and lead its backend implementation; Claude will verify the result. See `docs/B4-SETUP.md` for applied B4 migrations, APIs and verification limits.
 
 ## Settings (names only; values live in Vercel/Supabase secrets, never in git)
 
@@ -61,6 +62,7 @@ Server: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `THROTTLE_PEPPER`, `FORMS_S
 
 - Done: public site (F0-F3), B1 forms saved to the database, B2 email and retries, B3 staff sign-in and inbox.
   One super administrator exists and has signed in with two-step login.
+- Done: B4 Media Library backend, private processed uploads, consent/approval gates and typed Phase 3 contract (`docs/B4-SETUP.md`). Admin Media Browser UI remains for Google AI Studio.
 - Not done: separate production database; the client's domain for email; privacy notice, contact details, a named
   Safeguarding Lead and real photos from the client; scheduled retries; donations; content editor; talent profiles.
 - Not yet tested end to end on the real project: a form submission through to the admin inbox and email.

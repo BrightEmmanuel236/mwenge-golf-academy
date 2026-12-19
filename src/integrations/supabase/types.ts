@@ -661,6 +661,33 @@ export type Database = {
         }
         Returns: string
       }
+      finalize_media_consent: {
+        Args: { _actor: string; _id: string; _path: string }
+        Returns: {
+          created_at: string
+          created_by: string
+          document_path: string
+          document_ready: boolean
+          expires_on: string
+          guardian_name: string
+          id: string
+          media_id: string
+          photo_scope: boolean
+          reference: string | null
+          relationship: string
+          signed_on: string
+          updated_at: string
+          verified_at: string | null
+          verified_by: string | null
+          withdrawn_at: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "media_consents"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       finish_email: {
         Args: {
           _error_code: string
